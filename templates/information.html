@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Information{% endblock %}
+
+{% block content %}
+  <section class="page-card">
+    <h1>{{ page.heading }}</h1>
+    <p>{{ page.description }}</p>
+
+    <div class="cards">
+      <div class="card">
+        <h2>Player data</h2>
+        <p>Explore performance trends, goals, cards, minutes played, and tactical usage.</p>
+      </div>
+      <div class="card">
+        <h2>Match preparation</h2>
+        <p>Use player records to decide the best starting XI before upcoming fixtures.</p>
+      </div>
+      <div class="card">
+        <h2>Team insight</h2>
+        <p>Track the strongest performers and compare them against team expectations.</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

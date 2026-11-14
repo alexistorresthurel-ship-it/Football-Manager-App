@@ -6,142 +6,140 @@ def create_app() -> Analysis:
 
     managers = [
         {
-            "name": "David M",
-            "role": "Head coach",
-            "note": "Long discussion and training sessions.",
+            "name": "David G",
+            "role": "Head coach"
         },
         {
             "name": "Adrian M",
-            "role": "Assistant coach",
-            "note": "Quick advices, shorter discussion, direct instructions.",
+            "role": "Assistant coach"
         },
     ]
 
     players = [
         {
             "name": "Miguel",
-            "Usual position": "Goalkeeper",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Goalkeeper"
         },
         {
             "name": "Nicolas C",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Midfielder"
         },
         {
             "name": "Gonzalo",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Midfielder"
         },
         {
             "name": "Jaime",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Defender"
         },
         {
             "name": "Inigo",
-            "Usual position": "Midfielder",
-            "note": "Good for balanced play and defensive support.",
+            "age": "17",
+            "Usual position": "Forward"
         },
         {
             "name": "Martin D",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Defender"
         },
         {
             "name": "Hugo E",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Goalkeeper"
         },
         {
             "name": "Arthur",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Forward"
         },
         {
             "name": "Alejandro",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Midfielder"
         },
         {
             "name": "Victor",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Defender"
         },
         {
             "name": "Casto",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Forward"
         },
         {
             "name": "Esteban",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Midfielder"
         },
         {
             "name": "Hugo L",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Forward"
         },
         {
             "name": "Sergio",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Midfielder"
         },
         {
             "name": "Mateo",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Defender"
         },
         {
             "name": "Roman",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Defender"
         },
         {
             "name": "Pedro",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Forward"
         },
         {
             "name": "Bruno M",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Forward"
         },
         {
             "name": "Max",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Forward"
         },
         {
             "name": "Ivan",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Defender"
         },
         {
             "name": "Martin P",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Forward"
         },
         {
             "name": "Alonso",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Midfielder"
         },
         {
             "name": "Nicolas R",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Midfielder"
         },
         {
             "name": "Bruno S",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Forward"
         },
         {
             "name": "Alexis",
-            "Usual position": "Forward",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Defender"
         },
     ]
     goalkeepers = [

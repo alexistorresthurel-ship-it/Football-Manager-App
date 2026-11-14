@@ -1,27 +1,25 @@
-David G
-Adrian M
-Miguel,Number: 13,Goals: 0, Goals conceded: , Matches played: 3, Goal Average Rate: 0, Yellow cards: 0,Red cards: 0, Minutes played: 270, Called up: 4, Starting XI: 3, Substituted in: 0, MVP awards: 0, Global Rating: ,Global Ranking: 
-Nicolas C,Number: 11,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 4, Goal Average Rate: 0, Yellow cards: 1,Red cards: 0, Minutes played: 218, Called up: 5, Starting XI: 3, Substituted in: 1, MVP awards: 0, Global Rating: ,Global Ranking:   
-Gonzalo,Number: 20,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 1, Goal Average Rate: 0, Yellow cards: 0,Red cards: 0, Minutes played: 31, Called up: 2, Starting XI: 0, Substituted in: 1, MVP awards: 0, Global Rating: ,Global Ranking: 
-Jaime,Number: 15,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 5, Goal Average Rate: 0, Yellow cards: 0,Red cards: 0, Minutes played: 450, Called up: 6, Starting XI: 5, Substituted in: 0, MVP awards: 1, Global Rating: ,Global Ranking:  
-Inigo,Number: 16,Goals: 0, Goals conceded: , Goals conceded while being playing on the pitch: , Matches played: 4, Goal Average Rate: 0, Yellow cards: 2,Red cards: 0, Minutes played: 214, Called up: 5, Starting XI: 4, Substituted in: 0, MVP awards: 0, Global Rating: ,Global Ranking:   
-Martin D,Number: 25,Goals: 0, Goals conceded: , Goals conceded while being playing on the pitch: , Matches played: 1, Goal Average Rate: 0, Yellow cards: 0,Red cards: 0, Minutes played: 30, Called up: 2, Starting XI: 0, Substituted in: 1, MVP awards: 0, Global Rating: ,Global Ranking:  
-Hugo E,Number: 1,Goals: 0, Goals conceded: , Matches played: 3, Goal Average Rate: 0, Yellow cards: 0,Red cards: 1, Minutes played: 160, Called up: 4, Starting XI: 2, Substituted in: 1, MVP awards: 0, Global Rating: ,Global Ranking:   
-Arthur,Number: 18,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 3, Goal Average Rate: 0, Yellow cards: 0,Red cards: 0, Minutes played: 107, Called up: 4, Starting XI: 1, Substituted in: 2, MVP awards: 0, Global Rating: ,Global Ranking:   
-Alejandro,Number: 17,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 2, Goal Average Rate: 0, Yellow cards: 1,Red cards: 0, Minutes played: 77, Called up: 3, Starting XI: 0, Substituted in: 2, MVP awards: 1, Global Rating: ,Global Ranking:  
-Victor,Number: 12,Goals: 1, Goals conceded while being playing on the pitch: , Matches played: 5, Goal Average Rate: O.2, Yellow cards: 1,Red cards: 0, Minutes played: 373, Called up: 5, Starting XI: 4, Substituted in: 1, MVP awards: 1, Global Rating: ,Global Ranking:  
-Casto,Number: 21,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 0, Goal Average Rate: 0, Yellow cards: 0,Red cards: 0, Minutes played: 0, Called up: 0, Starting XI: 0, Substituted in: 0, MVP awards: 0, Global Rating: ,Global Ranking:  
-Esteban,Number: 14,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 4, Goal Average Rate: 0, Yellow cards: 0,Red cards: 0, Minutes played: 122, Called up: 5, Starting XI: 1, Substituted in: 3, MVP awards: 0, Global Rating: ,Global Ranking:   
-Hugo L,Number: 24, Goals: 3, Goals conceded while being playing on the pitch: , Matches played: 4, Goal Average Rate: 0.75, Yellow cards: 1,Red cards: 0, Minutes played:249 , Called up: 4, Starting XI: 3, Substituted in: 1, MVP awards: 1, Global Rating: ,Global Ranking:    
-Sergio,Number: 6,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 5, Goal Average Rate: 0, Yellow cards: 0,Red cards: 0, Minutes played: 372, Called up: 5, Starting XI:4, Substituted in: 1, MVP awards: 1, Global Rating: ,Global Ranking:    
-Mateo,Number: 2,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 4, Goal Average Rate: 0, Yellow cards: 0,Red cards: 1, Minutes played: 186, Called up: 4, Starting XI: 3, Substituted in: 1, MVP awards: 0, Global Rating: ,Global Ranking:   
-Roman,Number: 4,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 4, Goal Average Rate: 0, Yellow cards: 0,Red cards: 0, Minutes played: 228, Called up: 5, Starting XI:3, Substituted in: 1, MVP awards: 0, Global Rating: ,Global Ranking:     
-Pedro,Number: 9,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 4, Goal Average Rate: 0, Yellow cards: 0,Red cards: 0, Minutes played: 107, Called up: 5, Starting XI: 1, Substituted in: 3, MVP awards: 0, Global Rating: ,Global Ranking:   
-Bruno M,Number: 19,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 4, Goal Average Rate: 0, Yellow cards: 1,Red cards: 0, Minutes played: 190, Called up: 4, Starting XI:1, Substituted in: 3, MVP awards: 0, Global Rating: ,Global Ranking:     
-Max,Number: 7, Goals: 3, Goals conceded while being playing on the pitch: , Matches played: 4, Goal Average Rate: 0.75, Yellow cards: 2,Red cards: 0, Minutes played: 360, Called up: 5, Starting XI:4, Substituted in: 0, MVP awards: 2, Global Rating: ,Global Ranking:     
-Ivan,Number: 23, Goals: 1, Goals conceded while being playing on the pitch: , Matches played: 4, Goal Average Rate: 0.25, Yellow cards: 0,Red cards: 0, Minutes played: 203, Called up: 5, Starting XI:2, Substituted in: 2, MVP awards: 1, Global Rating: ,Global Ranking:     
-Martin P,Number: 8,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 2, Goal Average Rate: 0, Yellow cards: 0,Red cards: 1, Minutes played: 160, Called up: 2, Starting XI: 2, Substituted in: 0, MVP awards: 0, Global Rating: ,Global Ranking:    
-Alonso,Number: 10, Goals: 1, Goals conceded while being playing on the pitch: , Matches played: 5, Goal Average Rate: 0.2, Yellow cards: 1,Red cards: 0, Minutes played: 399, Called up: 6, Starting XI:5, Substituted in: 0, MVP awards: 0, Global Rating: ,Global Ranking:    
-Nicolas R,Number: 22,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 4, Goal Average Rate: 0, Yellow cards: 2,Red cards: 0, Minutes played: 140, Called up: 5, Starting XI: 1, Substituted in: 3, MVP awards: 1, Global Rating: ,Global Ranking:    
-Bruno S,Number: 5,Goals: 2, Goals conceded while being playing on the pitch: , Matches played: 5, Goal Average Rate: 0.4, Yellow cards: 1,Red cards: 0, Minutes played: 207, Called up: 6, Starting XI: 2, Substituted in: 3, MVP awards: 1, Global Rating: ,Global Ranking:    
-Alexis,Number: 3,Goals: 0, Goals conceded while being playing on the pitch: , Matches played: 3, Goal Average Rate: 0, Yellow cards: 0,Red cards: 0, Minutes played: 112, Called up: 4, Starting XI: 1, Substituted in: 2, MVP awards: 0, Global Rating: ,Global Ranking:  
+Miguel,
+Nicolas C,
+Gonzalo,
+Jaime,
+Inigo,
+Martin D,
+Hugo E,
+Arthur,
+Alejandro,
+Victor,
+Casto,
+Esteban,
+Hugo L,
+Sergio,
+Mateo,
+Roman,
+Pedro,
+Bruno M,
+Max,
+Ivan,
+Martin P,
+Alonso,
+Nicolas R,
+Bruno S,
+Alexis

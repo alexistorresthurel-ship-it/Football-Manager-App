@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Football Manager App{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="brand">Football Manager App</div>
+        <nav class="nav-links" aria-label="Main navigation">
+          {% for endpoint, label in nav_items %}
+            <a href="{{ url_for(endpoint) }}" class="{% if active_endpoint == endpoint %}active{% endif %}">{{ label }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

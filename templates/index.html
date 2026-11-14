@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <span class="badge">Team overview</span>
+    <h1>{{ page_cards['home'].heading }}</h1>
+    <p>{{ page_cards['home'].description }}</p>
+  </section>
+
+  <div class="cards">
+    <div class="card">
+      <h2>Club staff</h2>
+      <ul class="clean">
+        {% for manager in managers %}
+          <li class="list-item"><strong>{{ manager.name }}</strong> — {{ manager.role }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Main Features</h2>
+      <ul class="clean">
+        {% for feature in features %}
+          <li class="list-item">{{ feature }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Our Goalkeepers</h2>
+      <ul class="clean">
+        {% for goalkeeper in goalkeepers %}
+          <li class="list-item">{{ goalkeeper.name }} — {{ goalkeeper['Usual position'] or goalkeeper.get('Position', 'Goalkeeper') }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="topline">
+    <h2>Our Players list</h2>
+    <span class="badge">{{ players|length }} players</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Usual position</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for player in players %}
+        <tr>
+          <td>{{ player.name }}</td>
+          <td>{{ player.age }}</td>
+          <td>{{ player['Usual position'] }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
