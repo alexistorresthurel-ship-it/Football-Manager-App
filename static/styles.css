@@ -2,14 +2,14 @@ body {
     margin: 0;
     font-family: Arial, sans-serif;
     background: #f4f7fb;
-    color: #1f2937;
+    color: #2e103cd4;
 }
 
 header {
-    background: linear-gradient(135deg, #0d3b66, #14532d);
+    background: linear-gradient(135deg, #0e2571cd, #0e523fc6);
     color: white;
     padding: 1rem 2rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 8px rgba(20,10,46,0.14);
 }
 
 .navbar {
@@ -41,7 +41,7 @@ header {
 }
 
 .nav-links a.active, .nav-links a:hover {
-    background: rgba(255,255,255,0.14);
+    background: rgba(20, 10, 46, 0.14);
 }
 
 main {
@@ -54,7 +54,7 @@ main {
     background: white;
     border-radius: 16px;
     padding: 2rem;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 10px 25px rgba(4, 24, 2, 0.05);
     margin-bottom: 2rem;
 }
 
@@ -74,7 +74,7 @@ main {
     background: white;
     border-radius: 14px;
     padding: 1.25rem;
-    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 8px 18px rgba(4, 24, 2, 0.06);
 }
 
 .card h2 {
@@ -101,7 +101,7 @@ table {
     background: white;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 8px 18px rgba(4, 24, 2, 0.06);
 }
 
 th, td {
@@ -126,7 +126,7 @@ th {
 .badge {
     display: inline-block;
     background: #dbeafe;
-    color: #1d4ed8;
+    color: #b0570e;
     border-radius: 999px;
     padding: 0.35rem 0.7rem;
     font-size: 0.8rem;
@@ -137,7 +137,7 @@ th {
     background: white;
     border-radius: 14px;
     padding: 2rem;
-    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 8px 18px rgba(4, 24, 2, 0.06);
 }
 
 .page-card h1 {
@@ -146,7 +146,7 @@ th {
 
 @media (max-width: 640px) {
     .navbar {
-        align-items: flex-start;
+        align-items: flex;
     }
 
     .nav-links {

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Menu{% endblock %}
+
+{% block content %}
+  <section class="page-card">
+    <h1>{{ page.heading }}</h1>
+    <p>{{ page.description }}</p>
+
+    <div class="cards">
+      <div class="card">
+        <h2>Information</h2>
+        <p>Explore performance trends, goals, cards, minutes played, and tactical usage.</p>
+      </div>
+      <div class="card">
+        <h2>Help</h2>
+        <p>Use the navigation menu to quickly move between relevant sections.</p>
+      </div>
+      <div class="card">
+        <h2>More</h2>
+        <p>This area is reserved for future growth, new dashboards, or additional match tools.</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

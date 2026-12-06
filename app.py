@@ -1,8 +1,8 @@
-from Analysis import Analysis, all
+from flask import Flask, render_template, request
 
 
-def create_app() -> Analysis:
-    app = Analysis(__name__)
+def create_app() -> Flask:
+    app = Flask(__name__)
 
     managers = [
         {
@@ -18,17 +18,17 @@ def create_app() -> Analysis:
     players = [
         {
             "name": "Miguel",
-            "age": "17",
+            "age": "16",
             "Usual position": "Goalkeeper"
         },
         {
             "name": "Nicolas C",
-            "age": "17",
+            "age": "18",
             "Usual position": "Midfielder"
         },
         {
             "name": "Gonzalo",
-            "age": "17",
+            "age": "16",
             "Usual position": "Midfielder"
         },
         {
@@ -38,7 +38,7 @@ def create_app() -> Analysis:
         },
         {
             "name": "Inigo",
-            "age": "17",
+            "age": "18",
             "Usual position": "Forward"
         },
         {
@@ -48,7 +48,7 @@ def create_app() -> Analysis:
         },
         {
             "name": "Hugo E",
-            "age": "17",
+            "age": "18",
             "Usual position": "Goalkeeper"
         },
         {
@@ -63,27 +63,27 @@ def create_app() -> Analysis:
         },
         {
             "name": "Victor",
-            "age": "17",
+            "age": "18",
             "Usual position": "Defender"
         },
         {
             "name": "Casto",
-            "age": "17",
+            "age": "18",
             "Usual position": "Forward"
         },
         {
             "name": "Esteban",
-            "age": "17",
+            "age": "18",
             "Usual position": "Midfielder"
         },
         {
             "name": "Hugo L",
-            "age": "17",
+            "age": "18",
             "Usual position": "Forward"
         },
         {
             "name": "Sergio",
-            "age": "17",
+            "age": "18",
             "Usual position": "Midfielder"
         },
         {
@@ -103,12 +103,12 @@ def create_app() -> Analysis:
         },
         {
             "name": "Bruno M",
-            "age": "17",
+            "age": "16",
             "Usual position": "Forward"
         },
         {
             "name": "Max",
-            "age": "17",
+            "age": "18",
             "Usual position": "Forward"
         },
         {
@@ -118,12 +118,12 @@ def create_app() -> Analysis:
         },
         {
             "name": "Martin P",
-            "age": "17",
+            "age": "18",
             "Usual position": "Forward"
         },
         {
             "name": "Alonso",
-            "age": "17",
+            "age": "18",
             "Usual position": "Midfielder"
         },
         {
@@ -145,23 +145,23 @@ def create_app() -> Analysis:
     goalkeepers = [
         {
             "name": "Miguel",
+            "age": "16",
             "Usual position": "Goalkeeper",
-            "note": "Best for high-volume lunch and dinner runs.",
         },
         {
             "name": "Hugo E",
+            "age": "18",
             "Usual position": "Goalkeeper",
-            "note": "Best for high-volume lunch and dinner runs.",
         },
         {
             "name": "Martin D",
-            "Position": "Goalkeeper",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "17",
+            "Usual position": "Goalkeeper",
         },
         {
             "name": "Inigo",
-            "Position": "Goalkeeper",
-            "note": "Best for high-volume lunch and dinner runs.",
+            "age": "18",
+            "Usual position": "Goalkeeper",
         }
     ]
     features = [
@@ -185,13 +185,6 @@ def create_app() -> Analysis:
                 "Keep players' information up to date, in order to make good decisions, and plan and design the starting XI for the upcoming matches"
             ),
         },
-        "settings": {
-            "title": "Settings",
-            "heading": "Tune the finder to your next match",
-            "description": (
-                "Adjust the tactics and strategies, commute players' associations, and build teamwork "
-            ),
-        },
         "help": {
             "title": "Help",
             "heading": "Need help using the app",
@@ -200,6 +193,16 @@ def create_app() -> Analysis:
                 "other common user questions."
             ),
         },
+
+        "more": {
+            "title": "More",
+            "heading": "Extra space for future matches' tools",
+            "description": (
+                "This placeholder page keeps the template valid and gives you room to "
+                "add and update any more features and data later on."
+            ),
+        },
+
         "menu": {
             "title": "Menu",
             "heading": "Quick navigation",
@@ -208,54 +211,46 @@ def create_app() -> Analysis:
                 "and your notes."
             ),
         },
-        "extra": {
-            "title": "More",
-            "heading": "Extra space for future matches' tools",
-            "description": (
-                "This placeholder page keeps the template valid and gives you room to "
-                "add and update any more features and data later on."
-            ),
-        },
     }
 
     nav_items = [
         ("index", "Home"),
         ("information", "Information"),
-        # ("settings", "Settings"),
         ("help_page", "Help"),
+        ("more", "More"),
+        ("menu", "Menu")
     ]
 
     @app.context_processor
     def inject_navigation():
-        return {"nav_items": nav_items, "active_endpoint": Analysis.endpoint}
+        return {"nav_items": nav_items, "active_endpoint": request.endpoint}
 
     @app.route("/")
     def index():
-        return Analysis(
+        return render_template(
             "index.html",
             players=players,
+            managers=managers,
+            goalkeepers=goalkeepers,
             features=features,
+            page_cards=page_cards,
         )
 
     @app.route("/information")
     def information():
-        return Analysis("information.html", page=page_cards["information"])
-
-    @app.route("/home")
-    def home():
-        return Analysis("Home.html", page=page_cards["home"])
-
-    # @app.route("/settings")
-    # def settings():
-    #     return render_template("Settings.html", page=page_cards["settings"])
+        return render_template("information.html", page=page_cards["information"])
 
     @app.route("/help")
     def help_page():
-        return Analysis("Help.html", page=page_cards["help"])
+        return render_template("help.html", page=page_cards["help"])
 
     @app.route("/more")
     def more():
-        return Analysis("More.html", page=page_cards["extra"])
+        return render_template("more.html", page=page_cards["more"])
+
+    @app.route("/menu")
+    def menu():
+        return render_template("menu.html", page=page_cards["menu"])
 
     return app
 
