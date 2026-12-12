@@ -193,7 +193,6 @@ th {
 
 input,
 select,
-textarea,
 button,
 .button {
     box-sizing: border-box;
@@ -244,73 +243,6 @@ button.danger {
     color: #991b1b;
 }
 
-.fixture-highlights {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1rem;
-    margin: 1.5rem 0;
-}
-
-.fixture-highlight {
-    display: grid;
-    gap: 0.3rem;
-}
-
-.fixture-highlight span {
-    font-size: 1.15rem;
-    font-weight: 700;
-}
-
-.fixture-highlight small {
-    color: #475569;
-}
-
-.fixture-form,
-.fixture-add,
-.club-update-form,
-.all-club-updates {
-    margin: 1rem 0;
-}
-
-.fixture-form form,
-.fixture-add form,
-.club-update-form form {
-    display: grid;
-    grid-template-columns: minmax(12rem, 1fr) minmax(10rem, 2fr);
-    gap: 0.6rem;
-    max-width: 48rem;
-    margin-top: 1rem;
-}
-
-.fixture-form form .form-controls,
-.fixture-add form > button,
-.club-update-form form .form-controls,
-.club-update-form form > button {
-    grid-column: 1 / -1;
-}
-
-.fixture-add summary,
-.club-update-form summary,
-.all-club-updates summary {
-    cursor: pointer;
-    font-size: 1.2rem;
-    font-weight: 700;
-}
-
-.fixture-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.fixture-actions form {
-    margin: 0;
-}
-
-.fixtures-table {
-    min-width: 1000px;
-}
-
 @media (max-width: 640px) {
     .navbar {
         align-items: flex;
@@ -330,16 +262,4 @@ button.danger {
         grid-column: auto;
     }
 
-    .fixture-form form,
-    .fixture-add form,
-    .club-update-form form {
-        grid-template-columns: 1fr;
-    }
-
-    .fixture-form form .form-controls,
-    .fixture-add form > button,
-    .club-update-form form .form-controls,
-    .club-update-form form > button {
-        grid-column: auto;
-    }
 }
