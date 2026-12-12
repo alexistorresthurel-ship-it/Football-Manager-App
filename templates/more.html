@@ -3,9 +3,201 @@
 {% block title %}More{% endblock %}
 
 {% block content %}
-  <section class="page-card">
+  {% macro update_fields(update, prefix) %}
+    <label for="{{ prefix }}-kind">Type</label>
+    <select id="{{ prefix }}-kind" name="kind" required>
+      {% for kind in ['Match', 'Event', 'News', 'Club update'] %}
+        <option value="{{ kind }}" {% if (update and update['kind'] == kind) or (not update and kind == 'Match') %}selected{% endif %}>{{ kind }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="{{ prefix }}-title">Title or opponent</label>
+    <input id="{{ prefix }}-title" name="title" type="text" value="{{ update['title'] if update else '' }}" required>
+
+    <label for="{{ prefix }}-datetime">Date and time</label>
+    <input id="{{ prefix }}-datetime" name="match_datetime" type="datetime-local" value="{{ (update['match_date'] ~ 'T' ~ (update['kickoff_time'] or '00:00')) if update else '' }}" required>
+
+    <label for="{{ prefix }}-competition">Competition</label>
+    <input id="{{ prefix }}-competition" name="competition" type="text" value="{{ update['competition'] if update else '' }}">
+
+    <label for="{{ prefix }}-home-away">Home or away (matches)</label>
+    <select id="{{ prefix }}-home-away" name="home_away">
+      <option value="">Not applicable</option>
+      {% for option in ['Home', 'Away'] %}
+        <option value="{{ option }}" {% if update and update['home_away'] == option %}selected{% endif %}>{{ option }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="{{ prefix }}-venue">Venue or location</label>
+    <input id="{{ prefix }}-venue" name="venue" type="text" value="{{ update['venue'] if update else '' }}">
+
+    <label for="{{ prefix }}-status">Status</label>
+    <select id="{{ prefix }}-status" name="status" required>
+      {% for status, label in [('upcoming', 'Upcoming'), ('completed', 'Completed'), ('published', 'Published')] %}
+        <option value="{{ status }}" {% if (update and update['status'] == status) or (not update and status == 'upcoming') %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="{{ prefix }}-our-score">Our score (matches)</label>
+    <input id="{{ prefix }}-our-score" name="our_score" type="number" min="0" value="{{ update['our_score'] if update and update['our_score'] is not none else '' }}">
+
+    <label for="{{ prefix }}-opponent-score">Opponent score (matches)</label>
+    <input id="{{ prefix }}-opponent-score" name="opponent_score" type="number" min="0" value="{{ update['opponent_score'] if update and update['opponent_score'] is not none else '' }}">
+
+    <label for="{{ prefix }}-notes">Notes or update details</label>
+    <textarea id="{{ prefix }}-notes" name="notes" rows="3">{{ update['notes'] if update else '' }}</textarea>
+  {% endmacro %}
+
+  <section class="page-card club-updates-intro">
+    <span class="badge">More</span>
     <h1>{{ page.heading }}</h1>
     <p>{{ page.description }}</p>
-    <p>This area is reserved for future growth, new dashboards, or additional match tools.</p>
   </section>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="notices" role="status">
+        {% for category, message in messages %}
+          <p class="notice {{ category }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <section class="club-updates">
+    <div class="fixture-highlights">
+      <section class="card">
+        <h2>Latest results</h2>
+        {% if latest_results %}
+          <ul class="clean">
+            {% for result in latest_results %}
+              <li class="list-item fixture-highlight">
+                <strong>{{ result.title }}</strong>
+                <span>{{ result.our_score }} - {{ result.opponent_score }}</span>
+                <small>{{ result.display_datetime }} · {{ result.home_away }}{% if result.competition %} · {{ result.competition }}{% endif %}</small>
+                {% if result.venue %}<small>{{ result.venue }}</small>{% endif %}
+                {% if result.notes %}<small>{{ result.notes }}</small>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No results posted yet.</p>
+        {% endif %}
+      </section>
+
+      <section class="card">
+        <h2>Next fixtures</h2>
+        {% if upcoming %}
+          <ul class="clean">
+            {% for fixture in upcoming %}
+              <li class="list-item fixture-highlight">
+                <strong>{{ fixture.title }}</strong>
+                <span>{{ fixture.display_datetime }}</span>
+                <small>{{ fixture.home_away }}{% if fixture.competition %} · {{ fixture.competition }}{% endif %}</small>
+                {% if fixture.venue %}<small>{{ fixture.venue }}</small>{% endif %}
+                {% if fixture.notes %}<small>{{ fixture.notes }}</small>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No upcoming fixtures posted yet.</p>
+        {% endif %}
+      </section>
+    </div>
+
+    <section class="card club-news">
+      <h2>Club events and news</h2>
+      {% if club_updates %}
+        <ul class="clean">
+          {% for update in club_updates %}
+            <li class="list-item">
+              <strong>{{ update.title }}</strong>
+              <span class="badge">{{ update.kind }}</span>
+              <small>{{ update.display_datetime }}{% if update.venue %} · {{ update.venue }}{% endif %}</small>
+              {% if update.notes %}<p>{{ update.notes }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No club news or events posted yet.</p>
+      {% endif %}
+    </section>
+
+    {% if selected_fixture %}
+      <section class="card club-update-form">
+        <h2>Edit club update</h2>
+        <form method="post" action="{{ url_for('update_fixture', fixture_id=selected_fixture['id']) }}">
+          {{ update_fields(selected_fixture, 'edit-update') }}
+          <div class="form-controls">
+            <button type="submit">Save changes</button>
+            <a class="button secondary" href="{{ url_for('more') }}">Cancel</a>
+          </div>
+        </form>
+      </section>
+    {% endif %}
+
+    <details class="card club-update-form">
+      <summary>Post a match, event, or club update</summary>
+      <form method="post" action="{{ url_for('add_fixture') }}">
+        {{ update_fields(None, 'new-update') }}
+        <button type="submit">Post update</button>
+      </form>
+    </details>
+
+    <details class="card all-club-updates">
+      <summary>Manage all posts and fixtures ({{ fixtures|length }})</summary>
+      {% if fixtures %}
+        <div class="table-scroll">
+          <table class="fixtures-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Title / opponent</th>
+                <th>Competition</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Score</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for update in fixtures %}
+                <tr>
+                  <td>{{ update.display_datetime }}</td>
+                  <td>{{ update.kind }}</td>
+                  <td>{{ update.title }}</td>
+                  <td>{{ update.competition or '—' }}</td>
+                  <td>{{ update.venue or '—' }}</td>
+                  <td>{{ update.status|title }}</td>
+                  <td>{% if update.our_score is not none %}{{ update.our_score }} - {{ update.opponent_score }}{% else %}—{% endif %}</td>
+                  <td>{{ update.notes or '—' }}</td>
+                  <td class="fixture-actions">
+                    <a href="{{ url_for('more', edit_id=update.id) }}">Edit</a>
+                    <form method="post" action="{{ url_for('delete_fixture', fixture_id=update.id) }}" onsubmit="return confirm('Delete this club update? This cannot be undone.');">
+                      <button class="danger" type="submit">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p>No club posts or fixtures to manage yet.</p>
+      {% endif %}
+    </details>
+  </section>
+
+  <script>
+    document.querySelectorAll("form").forEach((form) => {
+      const kind = form.querySelector("[name='kind']");
+      const status = form.querySelector("[name='status']");
+      if (!kind || !status) return;
+      kind.addEventListener("change", () => {
+        status.value = ["News", "Club update"].includes(kind.value) ? "published" : "upcoming";
+      });
+    });
+  </script>
 {% endblock %}

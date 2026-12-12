@@ -3,6 +3,33 @@
 {% block title %}Home{% endblock %}
 
 {% block content %}
+  {% macro player_fields(player, prefix) %}
+    <label for="{{ prefix }}-name">Name</label>
+    <input id="{{ prefix }}-name" name="name" type="text" value="{{ player['name'] if player else '' }}" required>
+
+    <label for="{{ prefix }}-age">Age</label>
+    <input id="{{ prefix }}-age" name="age" type="number" min="1" max="120" value="{{ player['age'] if player else '' }}" required>
+
+    <label for="{{ prefix }}-position">Usual position</label>
+    <select id="{{ prefix }}-position" name="position" required>
+      {% for position in positions %}
+        <option value="{{ position }}" {% if player and player['position'] == position %}selected{% endif %}>{{ position }}</option>
+      {% endfor %}
+    </select>
+
+    {% for field in player_stat_fields %}
+      <label for="{{ prefix }}-{{ field.name }}">{{ field.label }}</label>
+      <input
+        id="{{ prefix }}-{{ field.name }}"
+        name="{{ field.name }}"
+        type="number"
+        min="0"
+        step="{{ 'any' if field.kind == 'decimal' else '1' }}"
+        value="{{ player[field.name] if player and player[field.name] is not none else field.default }}"
+        {% if not field.nullable %}required{% endif %}>
+    {% endfor %}
+  {% endmacro %}
+
   <section class="hero">
     <span class="badge">Team overview</span>
     <h1>{{ page_cards['home'].heading }}</h1>
@@ -40,25 +67,116 @@
 
   <div class="topline">
     <h2>Our Players list</h2>
-    <span class="badge">{{ players|length }} players</span>
+    <span class="badge">{{ players|length }} {% if search %}matching{% endif %} players</span>
   </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Age</th>
-        <th>Usual position</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for player in players %}
+  <div class="table-scroll">
+    <table class="players-table">
+      <thead>
         <tr>
-          <td>{{ player.name }}</td>
-          <td>{{ player.age }}</td>
-          <td>{{ player['Usual position'] }}</td>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Usual position</th>
+          {% for field in player_stat_fields %}
+            <th>{{ field.label }}</th>
+          {% endfor %}
+          <th>Actions</th>
         </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {% for player in players %}
+          <tr>
+            <td>{{ player.name }}</td>
+            <td>{{ player.age }}</td>
+            <td>{{ player['Usual position'] }}</td>
+            {% for field in player_stat_fields %}
+              <td>{{ player[field.name] if player[field.name] is not none else '—' }}</td>
+            {% endfor %}
+            <td><a href="{{ url_for('index', player_id=player.id, q=search) if search else url_for('index', player_id=player.id) }}">View / edit</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="notices" role="status">
+        {% for category, message in messages %}
+          <p class="notice {{ category }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <section class="player-management">
+    <h2>Manage players</h2>
+    <div class="manage-switches" role="group" aria-label="Player management actions">
+      <button
+        type="button"
+        data-manage-toggle="search"
+        aria-controls="search-panel"
+        aria-expanded="{{ 'true' if manage_mode == 'search' else 'false' }}">
+        Find a player by name
+      </button>
+      <button
+        type="button"
+        data-manage-toggle="add"
+        aria-controls="add-panel"
+        aria-expanded="{{ 'true' if manage_mode == 'add' else 'false' }}">
+        Add a player
+      </button>
+    </div>
+
+    <section id="search-panel" {% if manage_mode != 'search' %}hidden{% endif %}>
+      <form class="player-search" method="get" action="{{ url_for('index') }}">
+        <input type="hidden" name="mode" value="search">
+        <label for="player-search">Find a player by name</label>
+        <div class="form-controls">
+          <input id="player-search" name="q" type="search" value="{{ search }}" placeholder="Enter a player name">
+          <button type="submit">Search</button>
+          {% if search %}
+            <a class="button secondary" href="{{ url_for('index', mode='search') }}">Clear</a>
+          {% endif %}
+        </div>
+      </form>
+
+      {% if selected_player %}
+        <section class="card player-editor">
+          <h3>Edit {{ selected_player['name'] }}</h3>
+          <form method="post" action="{{ url_for('update_player', player_id=selected_player['id'], q=search, mode='search') }}">
+            {{ player_fields(selected_player, 'edit') }}
+            <div class="form-controls">
+              <button type="submit">Save changes</button>
+              <a class="button secondary" href="{{ url_for('index', q=search, mode='search') }}">Cancel</a>
+            </div>
+          </form>
+          <form method="post" action="{{ url_for('delete_player', player_id=selected_player['id'], q=search, mode='search') }}" onsubmit="return confirm('Delete this player? This cannot be undone.');">
+            <button class="danger" type="submit">Delete player</button>
+          </form>
+        </section>
+      {% endif %}
+    </section>
+
+    <section id="add-panel" class="card add-player" {% if manage_mode != 'add' %}hidden{% endif %}>
+      <h3>Add a player</h3>
+      <form method="post" action="{{ url_for('add_player') }}">
+        {{ player_fields(None, 'new') }}
+        <button type="submit">Add player</button>
+      </form>
+    </section>
+  </section>
+
+  <script>
+    document.querySelectorAll("[data-manage-toggle]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const opening = button.getAttribute("aria-expanded") !== "true";
+        document.querySelectorAll("[data-manage-toggle]").forEach((toggle) => {
+          const isOpen = opening && toggle === button;
+          toggle.setAttribute("aria-expanded", String(isOpen));
+          document.getElementById(toggle.getAttribute("aria-controls")).hidden = !isOpen;
+        });
+      });
+    });
+  </script>
 {% endblock %}

@@ -172,7 +172,7 @@ def create_app() -> Flask:
 
     page_cards = {
         "information": {
-            "title": "Information",
+            "title": "Info",
             "heading": "What managers need to know before the upcoming matches",
             "description": (
                 "Check player data,physical attributes and state, overall and latest performances, and other key information to help him design the best starting XI possible."
@@ -207,7 +207,7 @@ def create_app() -> Flask:
             "title": "Menu",
             "heading": "Quick navigation",
             "description": (
-                "Jump between the player search, information pages, and saved data "
+                "Jump between the player search, info pages, and saved data "
                 "and your notes."
             ),
         },
@@ -215,7 +215,7 @@ def create_app() -> Flask:
 
     nav_items = [
         ("index", "Home"),
-        ("information", "Information"),
+        ("information", "Info"),
         ("help_page", "Help"),
         ("more", "More"),
         ("menu", "Menu")
